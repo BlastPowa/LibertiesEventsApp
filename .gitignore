@@ -1,0 +1,9 @@
+.gradle/
+.idea/
+.kotlin/
+*.iml
+local.properties
+build/
+captures/
+.DS_Store
+app/google-services.json
