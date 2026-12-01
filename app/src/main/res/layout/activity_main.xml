@@ -11,9 +11,9 @@
         android:text="@string/welcome"
         android:textSize="22sp" />
 
-    <TextView
+    <ListView
+        android:id="@+id/eventsList"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/coming_soon" />
+        android:layout_height="match_parent"
+        android:layout_marginTop="16dp" />
 </LinearLayout>
