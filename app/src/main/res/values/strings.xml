@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">Liberties Events</string>
     <string name="welcome">Events and services in Dublin 8</string>
+    <string name="when">When\n%1$s</string>
+    <string name="where">Where\n%1$s</string>
+    <string name="organiser">Organised by\n%1$s\n%2$s</string>
+    <string name="info">Places: %1$d\nPrice: %2$s</string>
+    <string name="access">Accessibility\n%1$s</string>
 </resources>
