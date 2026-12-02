@@ -1,6 +1,9 @@
 package com.example.libertiesevents;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
@@ -36,5 +39,13 @@ public class MainActivity extends AppCompatActivity {
 
         ListView eventsList = findViewById(R.id.eventsList);
         eventsList.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
+        eventsList.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View row, int position, long id) {
+                Intent intent = new Intent(MainActivity.this, DetailsActivity.class);
+                intent.putExtra("event", position);
+                startActivity(intent);
+            }
+        });
     }
 }
