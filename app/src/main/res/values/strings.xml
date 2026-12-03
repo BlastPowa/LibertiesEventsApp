@@ -6,4 +6,11 @@
     <string name="organiser">Organised by\n%1$s\n%2$s</string>
     <string name="info">Places: %1$d\nPrice: %2$s</string>
     <string name="access">Accessibility\n%1$s</string>
+    <string name="name">Name</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="create_account">Create account</string>
+    <string name="fill_in_all">Please fill in every box</string>
+    <string name="passwords_different">Passwords do not match</string>
 </resources>
