@@ -3,7 +3,7 @@ Paul Adelabu, B00160446
 Ubiquitous Computing (COMP H4025)
 
 ## 1. Overview
-This app is for advertising community events and services in Dublin 8 (The Liberties). There are two types of users. Admins add events and create feedback surveys. Normal users can look at events in a list, on a map or on a calendar, filter by category or by what is near them, subscribe to get a reminder, and fill in a survey after the event.
+This app is for advertising community events and services in Dublin 8 (The Liberties). There are two types of users. Admins add events and create feedback surveys. Normal users can look at events in a list or on a map, filter them by category or by what is near them, subscribe to get a reminder, and fill in a survey after the event.
 The app is an Android app written in Java. Firebase Authentication is used for user accounts and the Firebase Realtime Database is used to store all the data.
 
 ## 2. Database Design
@@ -25,15 +25,15 @@ The surveys node stores one survey per event, made by the admin. Each question i
 For the security rules, only users who are signed in can read data. Only admins can add or change events, partners and surveys. Users can only write to their own entries in users, subscriptions and surveyResponses.
 
 ## 3. UI Design
-The app has nine activities. Seven are for all users and two are only for admins.
-LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which shows the list of events with a category filter and a near me switch. From there the user can go to MapActivity, which shows each event as a marker on a Google Map, or CalendarActivity, which shows the events on a chosen day.
-Tapping an event on any of these screens opens DetailsActivity. Here the user can subscribe and set a reminder, add the event to their phone calendar, or open SurveyActivity to give feedback. Tapping a reminder notification also opens the details screen for that event.
+The app has eight activities. Six are for all users and two are only for admins.
+LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which shows the list of events with a category filter and a near me switch. Picking a category from the dropdown shows only that type of event. From there the user can also go to MapActivity, which shows each event as a marker on a Google Map.
+Tapping an event on either of these screens opens DetailsActivity. Here the user can subscribe and set a reminder, add the event to their phone calendar, or open SurveyActivity to give feedback. Tapping a reminder notification also opens the details screen for that event.
 Admins see an Add event button on the main screen that opens AddEventActivity, and a Write survey button on the details screen that opens AddSurveyActivity. Figure 2 shows how all the activities connect.
 
 ![](screen-flow.png)
 *Figure 2: Screen flow*
 
-To keep the app simple to use, the list, map and calendar screens all have the same tabs at the top so the user can switch between them in one tap. Each screen has one main action, the text is short and easy to read, and accessibility info like step free access is shown on every event. The admin screens look the same as the rest of the app so admins do not have to learn anything new. Figure 3 shows basic wireframes of each screen.
+To keep the app simple to use, the list and map screens have the same tabs at the top so the user can switch between them in one tap. Each screen has one main action, the text is short and easy to read, and accessibility info like step free access is shown on every event. The admin screens look the same as the rest of the app so admins do not have to learn anything new. Figure 3 shows basic wireframes of each screen.
 
 ![](wireframes.png)
 *Figure 3: Wireframes*

@@ -7,7 +7,7 @@ Paul Adelabu, B00160446.
 
 The Dublin 8 community (The Liberties) needs an app to advertise local events and services and to let people subscribe to them.
 
-An administrator adds events and services. Users can browse them as a list by category, on a map or on a calendar, and can filter for events near them. Users can subscribe to an event and get a reminder before it starts. After an event, users can fill in a feedback survey written by the administrator.
+An administrator adds events and services. Users can browse them as a list, filter the list by category or by events near them, and see them on a map. Users can subscribe to an event and get a reminder before it starts. After an event, users can fill in a feedback survey written by the administrator.
 
 User accounts and all app data are stored centrally on Firebase. The interface is kept simple so that anyone in the community can use it.
 
