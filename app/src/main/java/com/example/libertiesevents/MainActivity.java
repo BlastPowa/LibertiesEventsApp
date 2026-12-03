@@ -72,6 +72,30 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        Button addEventButton = findViewById(R.id.addEventButton);
+        addEventButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, AddEventActivity.class));
+            }
+        });
+
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseDatabase.getInstance().getReference("users").child(uid).child("role")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if ("admin".equals(snapshot.getValue(String.class))) {
+                            addEventButton.setVisibility(View.VISIBLE);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(MainActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
+
         FirebaseDatabase.getInstance().getReference("events").orderByChild("start")
                 .addValueEventListener(new ValueEventListener() {
                     @Override
