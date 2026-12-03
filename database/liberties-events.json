@@ -1,0 +1,254 @@
+{
+  "partners": {
+    "org_101": {
+      "name": "Northside Community Learning Hub",
+      "contactEmail": "info@northsidelearninghub.example.ie"
+    },
+    "org_102": {
+      "name": "Clean Coasts & Rivers Dublin",
+      "contactEmail": "volunteers@cleancoastsdublin.example.ie"
+    },
+    "org_103": {
+      "name": "South Dublin Active Age Network",
+      "contactEmail": "hello@sdactiveage.example.ie"
+    },
+    "org_104": {
+      "name": "Dublin 8 Circular Makers",
+      "contactEmail": "fixit@d8makers.example.ie"
+    },
+    "org_105": {
+      "name": "Pobal Gaeilge Bhaile Átha Cliath",
+      "contactEmail": "failte@pobalgaeilgedublin.example.ie"
+    },
+    "org_106": {
+      "name": "Ballymun Family Resource Centre",
+      "contactEmail": "support@ballymunfrc.example.ie"
+    },
+    "org_107": {
+      "name": "Tallaght Community Law & Advocacy",
+      "contactEmail": "clinics@tallaghtadvocacy.example.ie"
+    },
+    "org_108": {
+      "name": "Dún Laoghaire Youth Tech Collective",
+      "contactEmail": "mentors@dlyouthtech.example.ie"
+    },
+    "org_109": {
+      "name": "Glasnevin Urban Growers",
+      "contactEmail": "grow@glasnevingrowers.example.ie"
+    },
+    "org_110": {
+      "name": "Dublin Welcomes Integration Network",
+      "contactEmail": "connect@dublinwelcomes.example.ie"
+    }
+  },
+  "events": {
+    "evt_dub_001": {
+      "title": "Adult Literacy & Digital Skills Drop-In",
+      "description": "Free one-on-one support for adults looking to improve reading, writing, or everyday smartphone and laptop skills. Tea and biscuits provided.",
+      "category": "Education & Skills",
+      "partnerId": "org_101",
+      "start": "2026-11-24T10:30:00Z",
+      "end": "2026-11-24T12:30:00Z",
+      "recurrence": "weekly",
+      "venueName": "Coolock Library & Community Room",
+      "address": "Barryscourt Road, Coolock, Dublin 17",
+      "eircode": "D17 Y262",
+      "area": "North Dublin",
+      "lat": 53.3905,
+      "lng": -6.2016,
+      "capacity": 20,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Hearing Loop"
+      ]
+    },
+    "evt_dub_002": {
+      "title": "Liffey Boardwalk Community Clean-Up",
+      "description": "Join local volunteers for a morning litter pick along the riverfront. Pickers, gloves, and high-vis vests supplied at the meeting point.",
+      "category": "Environment & Volunteering",
+      "partnerId": "org_102",
+      "start": "2026-11-28T10:00:00Z",
+      "end": "2026-11-28T12:00:00Z",
+      "recurrence": "monthly",
+      "venueName": "Ha'penny Bridge South Plaza",
+      "address": "Wellington Quay, Temple Bar, Dublin 2",
+      "eircode": "D02 X283",
+      "area": "City Centre",
+      "lat": 53.3463,
+      "lng": -6.2631,
+      "capacity": 40,
+      "free": true,
+      "accessibility": [
+        "Step-Free Access"
+      ]
+    },
+    "evt_dub_003": {
+      "title": "Chair Yoga & Mobility for Active Seniors",
+      "description": "Gentle, low-impact seated and standing stretches designed to improve balance, joint mobility, and relaxation for adults aged 60+.",
+      "category": "Health & Wellbeing",
+      "partnerId": "org_103",
+      "start": "2026-11-25T14:00:00Z",
+      "end": "2026-11-25T15:00:00Z",
+      "recurrence": "weekly",
+      "venueName": "Rathmines Town Hall Community Space",
+      "address": "Rathmines Road Lower, Dublin 6",
+      "eircode": "D06 N264",
+      "area": "South Dublin",
+      "lat": 53.3245,
+      "lng": -6.2654,
+      "capacity": 25,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Accessible Restrooms"
+      ]
+    },
+    "evt_dub_004": {
+      "title": "Repair Café: Small Appliances & Textiles",
+      "description": "Bring broken toasters, lamps, bicycles, or torn winter coats and learn how to fix them alongside volunteer repair coaches.",
+      "category": "Sustainability & Makers",
+      "partnerId": "org_104",
+      "start": "2026-11-29T11:00:00Z",
+      "end": "2026-11-29T15:00:00Z",
+      "recurrence": "monthly",
+      "venueName": "Richmond Barracks Community Hall",
+      "address": "Off Bulfin Road, Inchicore, Dublin 8",
+      "eircode": "D08 YY05",
+      "area": "West Dublin",
+      "lat": 53.3396,
+      "lng": -6.3168,
+      "capacity": 50,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Bike Parking"
+      ]
+    },
+    "evt_dub_005": {
+      "title": "Ciorcal Comhrá (Informal Irish Conversation Group)",
+      "description": "Practice your cúpla focal in a relaxed, welcoming setting. All levels welcome, from complete beginners to fluent speakers.",
+      "category": "Arts & Culture",
+      "partnerId": "org_105",
+      "start": "2026-11-26T18:30:00Z",
+      "end": "2026-11-26T20:00:00Z",
+      "recurrence": "weekly",
+      "venueName": "Pearse Street Library Meeting Room",
+      "address": "138-144 Pearse Street, Dublin 2",
+      "eircode": "D02 HE37",
+      "area": "City Centre",
+      "lat": 53.3435,
+      "lng": -6.2442,
+      "capacity": 30,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible"
+      ]
+    },
+    "evt_dub_006": {
+      "title": "Parent & Toddler Sensory Play Morning",
+      "description": "Interactive music, storytelling, and sensory play stations for children aged 0–3 and their parents or guardians.",
+      "category": "Family & Youth",
+      "partnerId": "org_106",
+      "start": "2026-11-27T10:00:00Z",
+      "end": "2026-11-27T11:30:00Z",
+      "recurrence": "weekly",
+      "venueName": "Axis Ballymun Community Studio",
+      "address": "Main Street, Ballymun, Dublin 9",
+      "eircode": "D09 Y9W0",
+      "area": "North Dublin",
+      "lat": 53.3931,
+      "lng": -6.2651,
+      "capacity": 35,
+      "free": true,
+      "accessibility": [
+        "Buggy Parking",
+        "Wheelchair Accessible",
+        "Baby Changing Facilities"
+      ]
+    },
+    "evt_dub_007": {
+      "title": "Free Legal & Housing Advice Clinic",
+      "description": "Confidential 20-minute consultations with volunteer solicitors covering tenancy rights, social welfare entitlements, and employment law.",
+      "category": "Advice & Support",
+      "partnerId": "org_107",
+      "start": "2026-12-01T17:30:00Z",
+      "end": "2026-12-01T19:30:00Z",
+      "recurrence": "biweekly",
+      "venueName": "Rua Red South Dublin Arts Centre",
+      "address": "Blessington Road, Tallaght, Dublin 24",
+      "eircode": "D24 KV8N",
+      "area": "South West Dublin",
+      "lat": 53.2869,
+      "lng": -6.3736,
+      "capacity": 18,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Private Consultation Rooms"
+      ]
+    },
+    "evt_dub_008": {
+      "title": "Teen Coding & Robotics Club",
+      "description": "Hands-on introduction to Python and Raspberry Pi sensors for teenagers aged 13–17. Laptops are provided on site.",
+      "category": "Family & Youth",
+      "partnerId": "org_108",
+      "start": "2026-12-05T14:00:00Z",
+      "end": "2026-12-05T16:00:00Z",
+      "recurrence": "weekly",
+      "venueName": "dlr LexIcon Studio",
+      "address": "Haigh Terrace, Moran Park, Dún Laoghaire, Co. Dublin",
+      "eircode": "A96 H283",
+      "area": "South East Dublin",
+      "lat": 53.2925,
+      "lng": -6.1336,
+      "capacity": 24,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Near DART Station"
+      ]
+    },
+    "evt_dub_009": {
+      "title": "Winter Allotment & Composting Workshop",
+      "description": "Learn how to prepare raised beds for winter, build a cold frame, and turn kitchen scraps into nutrient-rich compost.",
+      "category": "Environment & Volunteering",
+      "partnerId": "org_109",
+      "start": "2026-12-06T11:00:00Z",
+      "end": "2026-12-06T13:00:00Z",
+      "recurrence": "none",
+      "venueName": "Griffith Park Community Garden",
+      "address": "Drumcondra Road Upper, Dublin 9",
+      "eircode": "D09 X9P2",
+      "area": "North Dublin",
+      "lat": 53.3712,
+      "lng": -6.2564,
+      "capacity": 20,
+      "free": true,
+      "accessibility": [
+        "Outdoor Uneven Terrain"
+      ]
+    },
+    "evt_dub_010": {
+      "title": "Newcomers & International Coffee Social",
+      "description": "A friendly social gathering for people who have recently moved to Dublin to meet neighbors, practice English, and learn about local services.",
+      "category": "Social & Integration",
+      "partnerId": "org_110",
+      "start": "2026-12-03T18:00:00Z",
+      "end": "2026-12-03T19:30:00Z",
+      "recurrence": "weekly",
+      "venueName": "Outhouse Community Centre Café",
+      "address": "105 Capel Street, North City, Dublin 1",
+      "eircode": "D01 R290",
+      "area": "City Centre",
+      "lat": 53.3491,
+      "lng": -6.2687,
+      "capacity": 45,
+      "free": true,
+      "accessibility": [
+        "Wheelchair Accessible",
+        "Gender-Neutral Restrooms"
+      ]
+    }
+  }
+}
