@@ -7,6 +7,11 @@ public class Partner {
     public Partner() {
     }
 
+    public Partner(String name, String contactEmail) {
+        this.name = name;
+        this.contactEmail = contactEmail;
+    }
+
     public String getName() {
         return name;
     }
