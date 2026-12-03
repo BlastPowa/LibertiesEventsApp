@@ -1,0 +1,89 @@
+package com.example.libertiesevents;
+
+import java.util.List;
+
+public class Event {
+    private String title;
+    private String description;
+    private String category;
+    private String partnerId;
+    private String start;
+    private String end;
+    private String recurrence;
+    private String venueName;
+    private String address;
+    private String eircode;
+    private String area;
+    private double lat;
+    private double lng;
+    private int capacity;
+    private boolean free;
+    private List<String> accessibility;
+
+    public Event() {
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getPartnerId() {
+        return partnerId;
+    }
+
+    public String getStart() {
+        return start;
+    }
+
+    public String getEnd() {
+        return end;
+    }
+
+    public String getRecurrence() {
+        return recurrence;
+    }
+
+    public String getVenueName() {
+        return venueName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public String getEircode() {
+        return eircode;
+    }
+
+    public String getArea() {
+        return area;
+    }
+
+    public double getLat() {
+        return lat;
+    }
+
+    public double getLng() {
+        return lng;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public boolean isFree() {
+        return free;
+    }
+
+    public List<String> getAccessibility() {
+        return accessibility;
+    }
+}
