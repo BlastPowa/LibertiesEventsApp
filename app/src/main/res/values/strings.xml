@@ -18,6 +18,8 @@
     <string name="unsubscribe">Unsubscribe</string>
     <string name="subscribed">Subscribed to this event</string>
     <string name="unsubscribed">Unsubscribed from this event</string>
+    <string name="add_to_calendar">Add to calendar</string>
+    <string name="no_calendar">No calendar app found on this phone</string>
     <string name="create_account">Create account</string>
     <string name="fill_in_all">Please fill in every box</string>
     <string name="passwords_different">Passwords do not match</string>
