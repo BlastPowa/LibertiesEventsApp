@@ -7,6 +7,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -21,9 +22,14 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
+    private final ArrayList<Event> allEvents = new ArrayList<>();
+    private final ArrayList<String> allIds = new ArrayList<>();
     private final ArrayList<String> rows = new ArrayList<>();
     private final ArrayList<String> eventIds = new ArrayList<>();
+    private final ArrayList<String> categories = new ArrayList<>();
     private ArrayAdapter<String> adapter;
+    private ArrayAdapter<String> categoryAdapter;
+    private Spinner categorySpinner;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +48,20 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        categorySpinner = findViewById(R.id.categorySpinner);
+        categoryAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, categories);
+        categorySpinner.setAdapter(categoryAdapter);
+        categorySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                showEvents();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
         Button logoutButton = findViewById(R.id.logoutButton);
         logoutButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -56,16 +76,20 @@ public class MainActivity extends AppCompatActivity {
                 .addValueEventListener(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        rows.clear();
-                        eventIds.clear();
+                        allEvents.clear();
+                        allIds.clear();
+                        categories.clear();
+                        categories.add(getString(R.string.all_categories));
                         for (DataSnapshot child : snapshot.getChildren()) {
                             Event event = child.getValue(Event.class);
-                            String start = event.getStart();
-                            String date = start.substring(0, 10) + " at " + start.substring(11, 16);
-                            rows.add(event.getTitle() + "\n" + date + "\n" + event.getVenueName());
-                            eventIds.add(child.getKey());
+                            allEvents.add(event);
+                            allIds.add(child.getKey());
+                            if (!categories.contains(event.getCategory())) {
+                                categories.add(event.getCategory());
+                            }
                         }
-                        adapter.notifyDataSetChanged();
+                        categoryAdapter.notifyDataSetChanged();
+                        showEvents();
                     }
 
                     @Override
@@ -73,5 +97,23 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
+    }
+
+    private void showEvents() {
+        String chosen = (String) categorySpinner.getSelectedItem();
+        boolean showAll = chosen == null || chosen.equals(getString(R.string.all_categories));
+
+        rows.clear();
+        eventIds.clear();
+        for (int i = 0; i < allEvents.size(); i++) {
+            Event event = allEvents.get(i);
+            if (showAll || event.getCategory().equals(chosen)) {
+                String start = event.getStart();
+                String date = start.substring(0, 10) + " at " + start.substring(11, 16);
+                rows.add(event.getTitle() + "\n" + date + "\n" + event.getVenueName());
+                eventIds.add(allIds.get(i));
+            }
+        }
+        adapter.notifyDataSetChanged();
     }
 }

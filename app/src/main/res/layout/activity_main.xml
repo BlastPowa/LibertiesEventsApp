@@ -19,9 +19,14 @@
         android:layout_gravity="end"
         android:text="@string/log_out" />
 
+    <Spinner
+        android:id="@+id/categorySpinner"
+        android:layout_width="match_parent"
+        android:layout_height="48dp" />
+
     <ListView
         android:id="@+id/eventsList"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="16dp" />
+        android:layout_marginTop="8dp" />
 </LinearLayout>
