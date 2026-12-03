@@ -11,6 +11,14 @@
         android:text="@string/welcome"
         android:textSize="22sp" />
 
+    <Button
+        android:id="@+id/logoutButton"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="@string/log_out" />
+
     <ListView
         android:id="@+id/eventsList"
         android:layout_width="match_parent"
