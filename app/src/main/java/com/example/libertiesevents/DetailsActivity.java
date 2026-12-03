@@ -2,12 +2,15 @@ package com.example.libertiesevents;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class DetailsActivity extends AppCompatActivity {
     @Override
@@ -15,54 +18,68 @@ public class DetailsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_details);
 
-        int position = getIntent().getIntExtra("event", 0);
-        try {
-            JSONObject event = EventData.loadEvents(this).getJSONObject(position);
-            showEvent(event);
-        } catch (JSONException e) {
-            throw new IllegalStateException("Could not read event details", e);
-        }
+        String eventId = getIntent().getStringExtra("eventId");
+        FirebaseDatabase.getInstance().getReference("events").child(eventId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Event event = snapshot.getValue(Event.class);
+                        showEvent(event);
+                        loadPartner(event.getPartnerId());
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(DetailsActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
-    private void showEvent(JSONObject event) throws JSONException {
-        JSONObject datetime = event.getJSONObject("datetime");
-        JSONObject location = event.getJSONObject("location");
-        JSONObject partner = event.getJSONObject("partner_organization");
+    private void loadPartner(String partnerId) {
+        FirebaseDatabase.getInstance().getReference("partners").child(partnerId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        Partner partner = snapshot.getValue(Partner.class);
+                        TextView organiserText = findViewById(R.id.organiserText);
+                        organiserText.setText(getString(R.string.organiser,
+                                partner.getName(), partner.getContactEmail()));
+                    }
 
-        String start = datetime.getString("start");
-        String end = datetime.getString("end");
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(DetailsActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void showEvent(Event event) {
+        String start = event.getStart();
+        String end = event.getEnd();
         String when = start.substring(0, 10) + ", " + start.substring(11, 16)
-                + " to " + end.substring(11, 16) + " (" + datetime.getString("recurrence") + ")";
+                + " to " + end.substring(11, 16) + " (" + event.getRecurrence() + ")";
 
-        String where = location.getString("venue_name") + "\n"
-                + location.getString("address") + "\n"
-                + location.getString("eircode");
+        String where = event.getVenueName() + "\n"
+                + event.getAddress() + "\n"
+                + event.getEircode();
 
-        String price = event.getBoolean("is_free") ? "Free" : "Paid";
-
-        JSONArray accessibility = event.getJSONArray("accessibility");
-        StringBuilder access = new StringBuilder();
-        for (int i = 0; i < accessibility.length(); i++) {
-            access.append(accessibility.getString(i)).append("\n");
-        }
+        String price = event.isFree() ? "Free" : "Paid";
+        String access = String.join("\n", event.getAccessibility());
 
         TextView titleText = findViewById(R.id.titleText);
         TextView categoryText = findViewById(R.id.categoryText);
         TextView whenText = findViewById(R.id.whenText);
         TextView whereText = findViewById(R.id.whereText);
-        TextView organiserText = findViewById(R.id.organiserText);
         TextView infoText = findViewById(R.id.infoText);
         TextView accessText = findViewById(R.id.accessText);
         TextView descriptionText = findViewById(R.id.descriptionText);
 
-        titleText.setText(event.getString("title"));
-        categoryText.setText(event.getString("category"));
+        titleText.setText(event.getTitle());
+        categoryText.setText(event.getCategory());
         whenText.setText(getString(R.string.when, when));
         whereText.setText(getString(R.string.where, where));
-        organiserText.setText(getString(R.string.organiser,
-                partner.getString("name"), partner.getString("contact_email")));
-        infoText.setText(getString(R.string.info, event.getInt("capacity"), price));
-        accessText.setText(getString(R.string.access, access.toString().trim()));
-        descriptionText.setText(event.getString("description"));
+        infoText.setText(getString(R.string.info, event.getCapacity(), price));
+        accessText.setText(getString(R.string.access, access));
+        descriptionText.setText(event.getDescription());
     }
 }
