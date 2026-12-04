@@ -71,6 +71,12 @@
             android:text="@string/add_to_calendar" />
 
         <Button
+            android:id="@+id/feedbackButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/give_feedback" />
+
+        <Button
             android:id="@+id/writeSurveyButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

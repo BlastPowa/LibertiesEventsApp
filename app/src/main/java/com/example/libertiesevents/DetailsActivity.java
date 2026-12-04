@@ -67,6 +67,16 @@ public class DetailsActivity extends AppCompatActivity {
             }
         });
 
+        Button feedbackButton = findViewById(R.id.feedbackButton);
+        feedbackButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DetailsActivity.this, SurveyActivity.class);
+                intent.putExtra("eventId", eventId);
+                startActivity(intent);
+            }
+        });
+
         Button writeSurveyButton = findViewById(R.id.writeSurveyButton);
         writeSurveyButton.setOnClickListener(new View.OnClickListener() {
             @Override
