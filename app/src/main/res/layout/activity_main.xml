@@ -24,6 +24,12 @@
         android:layout_width="match_parent"
         android:layout_height="48dp" />
 
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/nearMeSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/near_me" />
+
     <ListView
         android:id="@+id/eventsList"
         android:layout_width="match_parent"
