@@ -66,6 +66,31 @@ public class DetailsActivity extends AppCompatActivity {
                 addToCalendar();
             }
         });
+
+        Button writeSurveyButton = findViewById(R.id.writeSurveyButton);
+        writeSurveyButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(DetailsActivity.this, AddSurveyActivity.class);
+                intent.putExtra("eventId", eventId);
+                startActivity(intent);
+            }
+        });
+
+        FirebaseDatabase.getInstance().getReference("users").child(uid).child("role")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if ("admin".equals(snapshot.getValue(String.class))) {
+                            writeSurveyButton.setVisibility(View.VISIBLE);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(DetailsActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 
     private void addToCalendar() {

@@ -69,5 +69,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/add_to_calendar" />
+
+        <Button
+            android:id="@+id/writeSurveyButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/write_survey"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

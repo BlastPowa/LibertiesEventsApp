@@ -44,6 +44,11 @@
     <string name="check_numbers">Check the places, latitude and longitude</string>
     <string name="check_date">Date must be like 2026-12-10 and times like 18:00</string>
     <string name="none_listed">None listed</string>
+    <string name="write_survey">Write survey</string>
+    <string name="survey_title">Survey title</string>
+    <string name="survey_questions">Questions (one on each line)</string>
+    <string name="publish">Publish</string>
+    <string name="survey_saved">Survey saved</string>
     <string name="create_account">Create account</string>
     <string name="fill_in_all">Please fill in every box</string>
     <string name="passwords_different">Passwords do not match</string>
