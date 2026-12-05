@@ -57,30 +57,6 @@
             android:inputType="text" />
 
         <EditText
-            android:id="@+id/addressInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_address"
-            android:inputType="textPostalAddress" />
-
-        <EditText
-            android:id="@+id/eircodeInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_eircode"
-            android:inputType="textCapCharacters" />
-
-        <EditText
-            android:id="@+id/areaInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_area"
-            android:inputType="text" />
-
-        <EditText
             android:id="@+id/dateInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -105,22 +81,6 @@
             android:inputType="time" />
 
         <EditText
-            android:id="@+id/recurrenceInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_recurrence"
-            android:inputType="text" />
-
-        <EditText
-            android:id="@+id/capacityInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_capacity"
-            android:inputType="number" />
-
-        <EditText
             android:id="@+id/latInput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -135,20 +95,6 @@
             android:importantForAutofill="no"
             android:hint="@string/event_lng"
             android:inputType="numberDecimal|numberSigned" />
-
-        <EditText
-            android:id="@+id/accessInput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:importantForAutofill="no"
-            android:hint="@string/event_access"
-            android:inputType="text" />
-
-        <CheckBox
-            android:id="@+id/freeCheck"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/event_free" />
 
         <Button
             android:id="@+id/saveButton"

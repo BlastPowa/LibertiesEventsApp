@@ -1,11 +1,7 @@
 <resources>
     <string name="app_name">Liberties Events</string>
     <string name="welcome">Events and services in Dublin 8</string>
-    <string name="when">When\n%1$s</string>
-    <string name="where">Where\n%1$s</string>
-    <string name="organiser">Organised by\n%1$s</string>
-    <string name="info">Places: %1$d\nPrice: %2$s</string>
-    <string name="access">Accessibility\n%1$s</string>
+    <string name="event_details">%1$s\n\nWhen\n%2$s, %3$s to %4$s\n\nWhere\n%5$s\n\nOrganised by\n%6$s\n\n%7$s</string>
     <string name="name">Name</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
@@ -17,8 +13,6 @@
     <string name="near_me">Near me (within 1 km)</string>
     <string name="subscribe">Subscribe</string>
     <string name="unsubscribe">Unsubscribe</string>
-    <string name="subscribed">Subscribed to this event</string>
-    <string name="unsubscribed">Unsubscribed from this event</string>
     <string name="add_to_calendar">Add to calendar</string>
     <string name="no_calendar">No calendar app found on this phone</string>
     <string name="add_event">Add event</string>
@@ -27,23 +21,14 @@
     <string name="event_category">Category</string>
     <string name="event_organiser">Organiser name</string>
     <string name="event_venue">Venue</string>
-    <string name="event_address">Address</string>
-    <string name="event_eircode">Eircode</string>
-    <string name="event_area">Area</string>
     <string name="event_date">Date (2026-12-10)</string>
     <string name="event_start">Start time (18:00)</string>
     <string name="event_end">End time (20:00)</string>
-    <string name="event_recurrence">Repeats (once, weekly or monthly)</string>
-    <string name="event_capacity">Places</string>
     <string name="event_lat">Latitude (53.3438)</string>
     <string name="event_lng">Longitude (-6.2797)</string>
-    <string name="event_access">Accessibility (comma between each)</string>
-    <string name="event_free">Free event</string>
     <string name="save_event">Save event</string>
     <string name="event_saved">Event saved</string>
-    <string name="check_numbers">Check the places, latitude and longitude</string>
-    <string name="check_date">Date must be like 2026-12-10 and times like 18:00</string>
-    <string name="none_listed">None listed</string>
+    <string name="check_input">Date must be like 2026-12-10, times like 18:00 and location as numbers</string>
     <string name="write_survey">Write survey</string>
     <string name="survey_title">Survey title</string>
     <string name="survey_questions">Questions (one on each line)</string>
