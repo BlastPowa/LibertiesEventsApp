@@ -13,8 +13,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
@@ -40,9 +38,6 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
     private Location myLocation;
     private LocationManager locationManager;
 
-    private final ActivityResultLauncher<String[]> askPermission =
-            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> findMe());
-
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_event_map, container, false);
@@ -51,7 +46,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
         nearMeSwitch = view.findViewById(R.id.nearMeSwitch);
         nearMeSwitch.setOnCheckedChangeListener((button, isChecked) -> {
             if (isChecked && !hasLocationPermission()) {
-                askPermission.launch(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION});
+                requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, 1);
             } else {
                 findMe();
             }
@@ -85,6 +80,12 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
                 Toast.makeText(getContext(), error.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        findMe();
     }
 
     private boolean hasLocationPermission() {
