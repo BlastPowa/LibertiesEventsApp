@@ -52,7 +52,6 @@ public class SurveyActivity extends AppCompatActivity {
                             surveyTitle.setText(R.string.no_survey);
                         } else {
                             showSurvey(survey);
-                            checkAnswered();
                         }
                     }
 
@@ -78,24 +77,6 @@ public class SurveyActivity extends AppCompatActivity {
             answerInputs.add(answerInput);
         }
         submitButton.setVisibility(View.VISIBLE);
-    }
-
-    private void checkAnswered() {
-        FirebaseDatabase.getInstance().getReference("surveyResponses").child(eventId).child(uid)
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        if (snapshot.exists()) {
-                            submitButton.setEnabled(false);
-                            submitButton.setText(R.string.already_answered);
-                        }
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-                        Toast.makeText(SurveyActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
-                    }
-                });
     }
 
     private void sendAnswers() {
