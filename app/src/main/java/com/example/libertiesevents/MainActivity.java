@@ -95,6 +95,14 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        Button mapButton = findViewById(R.id.mapButton);
+        mapButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this, MapActivity.class));
+            }
+        });
+
         String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         FirebaseDatabase.getInstance().getReference("users").child(uid).child("role")
                 .addListenerForSingleValueEvent(new ValueEventListener() {
