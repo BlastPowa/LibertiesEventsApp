@@ -23,15 +23,15 @@ The surveys node stores the questions the admin writes for an event. The surveyR
 Only signed in users can read data. Only admins can change events and surveys, and users can only write their own entries.
 
 ### 3. UI Design
-The app has eight activities. Six are for all users and two are only for admins.
-LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which shows the list of events with a category filter and a near me switch. Picking a category from the dropdown shows only that type of event. From there the user can also go to MapActivity, which shows each event as a marker on a Google Map.
-Tapping an event on either of these screens opens DetailsActivity. Here the user can subscribe, add the event to their phone calendar as a reminder, or open SurveyActivity to give feedback.
-Admins see an Add event button on the main screen that opens AddEventActivity, and a Write survey button on the details screen that opens AddSurveyActivity. Figure 2 shows how all the activities connect.
+The app has seven activities and two fragments. Most screens are for all users and two are only for admins.
+LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which has List and Map buttons at the top that swap between two fragments on the same screen. EventListFragment shows the list of events with a category filter, and picking a category from the dropdown shows only that type of event. EventMapFragment shows each event as a marker on a Google Map, with a near me switch that only shows events within 1 km of the phone.
+Tapping an event in the list, or the name on a map marker, opens DetailsActivity. Here the user can subscribe, add the event to their phone calendar as a reminder, or open SurveyActivity to give feedback.
+Admins see an Add event button on the main screen that opens AddEventActivity, and a Write survey button on the details screen that opens AddSurveyActivity. Figure 2 shows how all the screens connect.
 
 ![](screen-flow.png)
 *Figure 2: Screen flow*
 
-To keep the app simple to use, the list and map screens have the same tabs at the top so the user can switch between them in one tap. Each screen has one main action, the text is short and easy to read, and all the details for an event are shown together on one screen. The admin screens look the same as the rest of the app so admins do not have to learn anything new. Figure 3 shows basic wireframes of each screen.
+To keep the app simple to use, the List and Map buttons stay at the top of the main screen, so the user can switch between the two views in one tap without leaving the screen. Each screen has one main action, the text is short and easy to read, and all the details for an event are shown together on one screen. The admin screens look the same as the rest of the app so admins do not have to learn anything new. Figure 3 shows basic wireframes of each screen.
 
 ![](wireframes.png)
 *Figure 3: Wireframes*

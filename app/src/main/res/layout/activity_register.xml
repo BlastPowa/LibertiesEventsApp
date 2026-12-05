@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/create_account"
+        android:text="Create account"
         android:textSize="22sp" />
 
     <EditText
@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:autofillHints="name"
-        android:hint="@string/name"
+        android:hint="Name"
         android:inputType="textPersonName" />
 
     <EditText
@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:autofillHints="emailAddress"
-        android:hint="@string/email"
+        android:hint="Email"
         android:inputType="textEmailAddress" />
 
     <EditText
@@ -33,7 +33,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:autofillHints="password"
-        android:hint="@string/password"
+        android:hint="Password"
         android:inputType="textPassword" />
 
     <EditText
@@ -41,7 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:autofillHints="password"
-        android:hint="@string/confirm_password"
+        android:hint="Confirm password"
         android:inputType="textPassword" />
 
     <Button
@@ -49,5 +49,5 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/create_account" />
+        android:text="Create account" />
 </LinearLayout>

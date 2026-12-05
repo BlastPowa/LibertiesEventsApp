@@ -1,47 +1,24 @@
 <resources>
     <string name="app_name">Liberties Events</string>
-    <string name="welcome">Events and services in Dublin 8</string>
-    <string name="event_details">%1$s\n\nWhen\n%2$s, %3$s to %4$s\n\nWhere\n%5$s\n\nOrganised by\n%6$s\n\n%7$s</string>
-    <string name="name">Name</string>
-    <string name="email">Email</string>
-    <string name="password">Password</string>
-    <string name="confirm_password">Confirm password</string>
-    <string name="log_in">Log in</string>
-    <string name="no_account">No account? Register</string>
-    <string name="log_out">Log out</string>
-    <string name="all_categories">All categories</string>
-    <string name="near_me">Near me (within 1 km)</string>
-    <string name="location_needed">Location is needed for Near me</string>
-    <string name="show_map">Show map</string>
-    <string name="subscribe">Subscribe</string>
-    <string name="unsubscribe">Unsubscribe</string>
-    <string name="add_to_calendar">Add to calendar</string>
-    <string name="no_calendar">No calendar app found on this phone</string>
-    <string name="add_event">Add event</string>
-    <string name="event_title">Title</string>
-    <string name="event_description">Description</string>
-    <string name="event_category">Category</string>
-    <string name="event_organiser">Organiser name</string>
-    <string name="event_venue">Venue</string>
-    <string name="event_date">Date (2026-12-10)</string>
-    <string name="event_start">Start time (18:00)</string>
-    <string name="event_end">End time (20:00)</string>
-    <string name="event_lat">Latitude (53.3438)</string>
-    <string name="event_lng">Longitude (-6.2797)</string>
-    <string name="save_event">Save event</string>
-    <string name="event_saved">Event saved</string>
-    <string name="check_input">Date must be like 2026-12-10, times like 18:00 and location as numbers</string>
-    <string name="write_survey">Write survey</string>
-    <string name="survey_title">Survey title</string>
-    <string name="survey_questions">Questions (one on each line)</string>
-    <string name="publish">Publish</string>
-    <string name="survey_saved">Survey saved</string>
-    <string name="give_feedback">Give feedback</string>
-    <string name="no_survey">No survey for this event yet</string>
-    <string name="your_answer">Your answer</string>
-    <string name="submit">Submit</string>
-    <string name="thanks_feedback">Thanks for your feedback</string>
-    <string name="create_account">Create account</string>
-    <string name="fill_in_all">Please fill in every box</string>
-    <string name="passwords_different">Passwords do not match</string>
+    <string-array name="categories">
+        <item>Advice &amp; Support</item>
+        <item>Arts &amp; Culture</item>
+        <item>Education &amp; Skills</item>
+        <item>Environment &amp; Volunteering</item>
+        <item>Family &amp; Youth</item>
+        <item>Health &amp; Wellbeing</item>
+        <item>Social &amp; Integration</item>
+        <item>Sustainability &amp; Makers</item>
+    </string-array>
+    <string-array name="filter_categories">
+        <item>All categories</item>
+        <item>Advice &amp; Support</item>
+        <item>Arts &amp; Culture</item>
+        <item>Education &amp; Skills</item>
+        <item>Environment &amp; Volunteering</item>
+        <item>Family &amp; Youth</item>
+        <item>Health &amp; Wellbeing</item>
+        <item>Social &amp; Integration</item>
+        <item>Sustainability &amp; Makers</item>
+    </string-array>
 </resources>

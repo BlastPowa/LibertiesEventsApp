@@ -21,8 +21,6 @@ import java.util.ArrayList;
 
 public class SurveyActivity extends AppCompatActivity {
     private final ArrayList<EditText> answerInputs = new ArrayList<>();
-    private String eventId;
-    private String uid;
     private TextView surveyTitle;
     private Button submitButton;
 
@@ -31,16 +29,24 @@ public class SurveyActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_survey);
 
-        eventId = getIntent().getStringExtra("eventId");
-        uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        String eventId = getIntent().getStringExtra("eventId");
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
         surveyTitle = findViewById(R.id.surveyTitle);
         submitButton = findViewById(R.id.submitButton);
 
-        submitButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                sendAnswers();
+        submitButton.setOnClickListener(view -> {
+            ArrayList<String> answers = new ArrayList<>();
+            for (EditText input : answerInputs) {
+                String answer = input.getText().toString().trim();
+                if (answer.isEmpty()) {
+                    Toast.makeText(this, "Please fill in every box", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                answers.add(answer);
             }
+            FirebaseDatabase.getInstance().getReference("surveyResponses").child(eventId).child(uid).setValue(answers);
+            Toast.makeText(this, "Thanks for your feedback", Toast.LENGTH_SHORT).show();
+            finish();
         });
 
         FirebaseDatabase.getInstance().getReference("surveys").child(eventId)
@@ -49,7 +55,7 @@ public class SurveyActivity extends AppCompatActivity {
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
                         Survey survey = snapshot.getValue(Survey.class);
                         if (survey == null) {
-                            surveyTitle.setText(R.string.no_survey);
+                            surveyTitle.setText("No survey for this event yet");
                         } else {
                             showSurvey(survey);
                         }
@@ -72,27 +78,10 @@ public class SurveyActivity extends AppCompatActivity {
             questionsLayout.addView(questionText);
 
             EditText answerInput = new EditText(this);
-            answerInput.setHint(R.string.your_answer);
+            answerInput.setHint("Your answer");
             questionsLayout.addView(answerInput);
             answerInputs.add(answerInput);
         }
         submitButton.setVisibility(View.VISIBLE);
-    }
-
-    private void sendAnswers() {
-        ArrayList<String> answers = new ArrayList<>();
-        for (EditText input : answerInputs) {
-            String answer = input.getText().toString().trim();
-            if (answer.isEmpty()) {
-                Toast.makeText(this, R.string.fill_in_all, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            answers.add(answer);
-        }
-
-        FirebaseDatabase.getInstance().getReference("surveyResponses").child(eventId).child(uid)
-                .setValue(answers);
-        Toast.makeText(this, R.string.thanks_feedback, Toast.LENGTH_SHORT).show();
-        finish();
     }
 }

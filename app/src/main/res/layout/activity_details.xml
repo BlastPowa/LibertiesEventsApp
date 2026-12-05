@@ -26,25 +26,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="@string/subscribe" />
+            android:text="Subscribe" />
 
         <Button
             android:id="@+id/calendarButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/add_to_calendar" />
+            android:text="Add to calendar" />
 
         <Button
             android:id="@+id/feedbackButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/give_feedback" />
+            android:text="Give feedback" />
 
         <Button
             android:id="@+id/writeSurveyButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/write_survey"
+            android:text="Write survey"
             android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.CalendarContract;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -51,14 +50,11 @@ public class DetailsActivity extends AppCompatActivity {
         });
 
         Button subscribeButton = findViewById(R.id.subscribeButton);
-        subscribeButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (subscribed) {
-                    subscriptionRef.removeValue();
-                } else {
-                    subscriptionRef.setValue(true);
-                }
+        subscribeButton.setOnClickListener(view -> {
+            if (subscribed) {
+                subscriptionRef.removeValue();
+            } else {
+                subscriptionRef.setValue(true);
             }
         });
 
@@ -66,7 +62,7 @@ public class DetailsActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 subscribed = snapshot.exists();
-                subscribeButton.setText(subscribed ? R.string.unsubscribe : R.string.subscribe);
+                subscribeButton.setText(subscribed ? "Unsubscribe" : "Subscribe");
             }
 
             @Override
@@ -76,42 +72,14 @@ public class DetailsActivity extends AppCompatActivity {
         });
 
         Button calendarButton = findViewById(R.id.calendarButton);
-        calendarButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                addToCalendar();
-            }
-        });
+        calendarButton.setOnClickListener(view -> addToCalendar());
 
         Button feedbackButton = findViewById(R.id.feedbackButton);
-        feedbackButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openScreen(SurveyActivity.class);
-            }
-        });
+        feedbackButton.setOnClickListener(view -> openScreen(SurveyActivity.class));
 
         Button writeSurveyButton = findViewById(R.id.writeSurveyButton);
-        writeSurveyButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                openScreen(AddSurveyActivity.class);
-            }
-        });
-
-        database.child("users").child(uid).child("role").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if ("admin".equals(snapshot.getValue(String.class))) {
-                    writeSurveyButton.setVisibility(View.VISIBLE);
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(DetailsActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
-            }
-        });
+        writeSurveyButton.setOnClickListener(view -> openScreen(AddSurveyActivity.class));
+        User.showIfAdmin(writeSurveyButton);
     }
 
     private void openScreen(Class<?> screen) {
@@ -125,9 +93,11 @@ public class DetailsActivity extends AppCompatActivity {
         TextView titleText = findViewById(R.id.titleText);
         TextView detailsText = findViewById(R.id.detailsText);
         titleText.setText(event.getTitle());
-        detailsText.setText(getString(R.string.event_details, event.getCategory(), start.substring(0, 10),
-                start.substring(11, 16), event.getEnd().substring(11, 16), event.getVenueName(),
-                event.getOrganiser(), event.getDescription()));
+        detailsText.setText(event.getCategory()
+                + "\n\nWhen\n" + start.substring(0, 10) + ", " + start.substring(11, 16) + " to " + event.getEnd().substring(11, 16)
+                + "\n\nWhere\n" + event.getVenueName()
+                + "\n\nOrganised by\n" + event.getOrganiser()
+                + "\n\n" + event.getDescription());
     }
 
     private void addToCalendar() {
@@ -144,7 +114,7 @@ public class DetailsActivity extends AppCompatActivity {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.no_calendar, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "No calendar app found on this phone", Toast.LENGTH_LONG).show();
         }
     }
 }

@@ -5,39 +5,48 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/welcome"
-        android:textSize="22sp" />
+        android:gravity="center_vertical">
 
-    <Button
-        android:id="@+id/logoutButton"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end"
-        android:text="@string/log_out" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Events and services in Dublin 8"
+            android:textSize="18sp" />
 
-    <Spinner
-        android:id="@+id/categorySpinner"
+        <Button
+            android:id="@+id/logoutButton"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Log out" />
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp" />
+        android:layout_height="wrap_content">
 
-    <androidx.appcompat.widget.SwitchCompat
-        android:id="@+id/nearMeSwitch"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:text="@string/near_me" />
+        <Button
+            android:id="@+id/listButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="List" />
 
-    <Button
-        android:id="@+id/mapButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/show_map" />
+        <Button
+            android:id="@+id/mapButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:text="Map" />
+    </LinearLayout>
 
-    <ListView
-        android:id="@+id/eventsList"
+    <FrameLayout
+        android:id="@+id/screen"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
@@ -47,6 +56,6 @@
         android:id="@+id/addEventButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/add_event"
+        android:text="Add event"
         android:visibility="gone" />
 </LinearLayout>
