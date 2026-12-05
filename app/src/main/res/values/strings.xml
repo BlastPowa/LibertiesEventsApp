@@ -11,6 +11,7 @@
     <string name="log_out">Log out</string>
     <string name="all_categories">All categories</string>
     <string name="near_me">Near me (within 1 km)</string>
+    <string name="location_needed">Location is needed for Near me</string>
     <string name="subscribe">Subscribe</string>
     <string name="unsubscribe">Unsubscribe</string>
     <string name="add_to_calendar">Add to calendar</string>
