@@ -80,14 +80,6 @@ public class DetailsActivity extends AppCompatActivity {
             intent.putExtra("eventId", eventId);
             startActivity(intent);
         });
-
-        Button writeSurveyButton = findViewById(R.id.writeSurveyButton);
-        writeSurveyButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, AddSurveyActivity.class);
-            intent.putExtra("eventId", eventId);
-            startActivity(intent);
-        });
-        User.showIfAdmin(writeSurveyButton);
     }
 
     private void showEvent() {

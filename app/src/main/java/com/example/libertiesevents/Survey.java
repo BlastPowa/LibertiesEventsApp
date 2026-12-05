@@ -9,11 +9,6 @@ public class Survey {
     public Survey() {
     }
 
-    public Survey(String title, List<String> questions) {
-        this.title = title;
-        this.questions = questions;
-    }
-
     public String getTitle() {
         return title;
     }

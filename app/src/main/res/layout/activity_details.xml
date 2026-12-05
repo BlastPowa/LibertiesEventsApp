@@ -39,12 +39,5 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Give feedback" />
-
-        <Button
-            android:id="@+id/writeSurveyButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Write survey"
-            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

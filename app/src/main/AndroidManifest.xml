@@ -26,9 +26,6 @@
             android:name=".AddEventActivity"
             android:exported="false" />
         <activity
-            android:name=".AddSurveyActivity"
-            android:exported="false" />
-        <activity
             android:name=".SurveyActivity"
             android:exported="false" />
         <activity
