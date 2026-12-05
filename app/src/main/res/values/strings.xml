@@ -3,7 +3,7 @@
     <string name="welcome">Events and services in Dublin 8</string>
     <string name="when">When\n%1$s</string>
     <string name="where">Where\n%1$s</string>
-    <string name="organiser">Organised by\n%1$s\n%2$s</string>
+    <string name="organiser">Organised by\n%1$s</string>
     <string name="info">Places: %1$d\nPrice: %2$s</string>
     <string name="access">Accessibility\n%1$s</string>
     <string name="name">Name</string>
@@ -26,7 +26,6 @@
     <string name="event_description">Description</string>
     <string name="event_category">Category</string>
     <string name="event_organiser">Organiser name</string>
-    <string name="event_organiser_email">Organiser email</string>
     <string name="event_venue">Venue</string>
     <string name="event_address">Address</string>
     <string name="event_eircode">Eircode</string>

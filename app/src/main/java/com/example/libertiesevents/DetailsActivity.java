@@ -41,7 +41,6 @@ public class DetailsActivity extends AppCompatActivity {
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
                         event = snapshot.getValue(Event.class);
                         showEvent(event);
-                        loadPartner(event.getPartnerId());
                     }
 
                     @Override
@@ -154,24 +153,6 @@ public class DetailsActivity extends AppCompatActivity {
         }
     }
 
-    private void loadPartner(String partnerId) {
-        FirebaseDatabase.getInstance().getReference("partners").child(partnerId)
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        Partner partner = snapshot.getValue(Partner.class);
-                        TextView organiserText = findViewById(R.id.organiserText);
-                        organiserText.setText(getString(R.string.organiser,
-                                partner.getName(), partner.getContactEmail()));
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-                        Toast.makeText(DetailsActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
-                    }
-                });
-    }
-
     private void showEvent(Event event) {
         String start = event.getStart();
         String end = event.getEnd();
@@ -191,6 +172,7 @@ public class DetailsActivity extends AppCompatActivity {
         TextView whereText = findViewById(R.id.whereText);
         TextView infoText = findViewById(R.id.infoText);
         TextView accessText = findViewById(R.id.accessText);
+        TextView organiserText = findViewById(R.id.organiserText);
         TextView descriptionText = findViewById(R.id.descriptionText);
 
         titleText.setText(event.getTitle());
@@ -199,6 +181,7 @@ public class DetailsActivity extends AppCompatActivity {
         whereText.setText(getString(R.string.where, where));
         infoText.setText(getString(R.string.info, event.getCapacity(), price));
         accessText.setText(getString(R.string.access, access));
+        organiserText.setText(getString(R.string.organiser, event.getOrganiser()));
         descriptionText.setText(event.getDescription());
     }
 }

@@ -41,7 +41,6 @@ public class AddEventActivity extends AppCompatActivity {
         String description = text(R.id.descriptionInput);
         String category = text(R.id.categoryInput);
         String organiser = text(R.id.organiserInput);
-        String organiserEmail = text(R.id.organiserEmailInput);
         String venue = text(R.id.venueInput);
         String address = text(R.id.addressInput);
         String eircode = text(R.id.eircodeInput);
@@ -96,10 +95,7 @@ public class AddEventActivity extends AppCompatActivity {
         }
 
         DatabaseReference database = FirebaseDatabase.getInstance().getReference();
-        DatabaseReference partnerRef = database.child("partners").push();
-        partnerRef.setValue(new Partner(organiser, organiserEmail));
-
-        Event event = new Event(title, description, category, partnerRef.getKey(), start, end, recurrence,
+        Event event = new Event(title, description, category, organiser, start, end, recurrence,
                 venue, address, eircode, area, lat, lng, capacity, freeCheck.isChecked(), accessibility);
         database.child("events").push().setValue(event);
 

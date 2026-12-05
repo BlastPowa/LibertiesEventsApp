@@ -6,7 +6,7 @@ public class Event {
     private String title;
     private String description;
     private String category;
-    private String partnerId;
+    private String organiser;
     private String start;
     private String end;
     private String recurrence;
@@ -23,13 +23,13 @@ public class Event {
     public Event() {
     }
 
-    public Event(String title, String description, String category, String partnerId, String start, String end,
+    public Event(String title, String description, String category, String organiser, String start, String end,
                  String recurrence, String venueName, String address, String eircode, String area, double lat,
                  double lng, int capacity, boolean free, List<String> accessibility) {
         this.title = title;
         this.description = description;
         this.category = category;
-        this.partnerId = partnerId;
+        this.organiser = organiser;
         this.start = start;
         this.end = end;
         this.recurrence = recurrence;
@@ -56,8 +56,8 @@ public class Event {
         return category;
     }
 
-    public String getPartnerId() {
-        return partnerId;
+    public String getOrganiser() {
+        return organiser;
     }
 
     public String getStart() {
