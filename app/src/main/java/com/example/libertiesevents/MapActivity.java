@@ -1,6 +1,7 @@
 package com.example.libertiesevents;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,6 +11,11 @@ import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class MapActivity extends AppCompatActivity implements OnMapReadyCallback {
     @Override
@@ -23,6 +29,22 @@ public class MapActivity extends AppCompatActivity implements OnMapReadyCallback
     @Override
     public void onMapReady(@NonNull GoogleMap map) {
         LatLng liberties = new LatLng(53.3405, -6.2780);
-        map.moveCamera(CameraUpdateFactory.newLatLngZoom(liberties, 13));
+        map.moveCamera(CameraUpdateFactory.newLatLngZoom(liberties, 11));
+
+        FirebaseDatabase.getInstance().getReference("events").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    Event event = child.getValue(Event.class);
+                    LatLng place = new LatLng(event.getLat(), event.getLng());
+                    map.addMarker(new MarkerOptions().position(place).title(event.getTitle()));
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Toast.makeText(MapActivity.this, error.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }
