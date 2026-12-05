@@ -22,11 +22,11 @@ public class AddEventActivity extends AppCompatActivity {
         Button saveButton = findViewById(R.id.saveButton);
 
         saveButton.setOnClickListener(view -> {
-            String title = text(R.id.titleInput);
-            String organiser = text(R.id.organiserInput);
-            String venue = text(R.id.venueInput);
-            String start = text(R.id.dateInput) + "T" + text(R.id.startInput) + ":00Z";
-            String end = text(R.id.dateInput) + "T" + text(R.id.endInput) + ":00Z";
+            String title = getInput(R.id.titleInput);
+            String organiser = getInput(R.id.organiserInput);
+            String venue = getInput(R.id.venueInput);
+            String start = getInput(R.id.dateInput) + "T" + getInput(R.id.startInput) + ":00Z";
+            String end = getInput(R.id.dateInput) + "T" + getInput(R.id.endInput) + ":00Z";
 
             if (title.isEmpty() || organiser.isEmpty() || venue.isEmpty()) {
                 Toast.makeText(this, "Please fill in every box", Toast.LENGTH_SHORT).show();
@@ -38,14 +38,14 @@ public class AddEventActivity extends AppCompatActivity {
             try {
                 Instant.parse(start);
                 Instant.parse(end);
-                lat = Double.parseDouble(text(R.id.latInput));
-                lng = Double.parseDouble(text(R.id.lngInput));
+                lat = Double.parseDouble(getInput(R.id.latInput));
+                lng = Double.parseDouble(getInput(R.id.lngInput));
             } catch (Exception e) {
                 Toast.makeText(this, "Date must be like 2026-12-10, times like 18:00 and location as numbers", Toast.LENGTH_LONG).show();
                 return;
             }
 
-            Event event = new Event(title, text(R.id.descriptionInput), categoryInput.getSelectedItem().toString(),
+            Event event = new Event(title, getInput(R.id.descriptionInput), categoryInput.getSelectedItem().toString(),
                     organiser, start, end, venue, lat, lng);
             FirebaseDatabase.getInstance().getReference("events").push().setValue(event);
             Toast.makeText(this, "Event saved", Toast.LENGTH_SHORT).show();
@@ -53,7 +53,7 @@ public class AddEventActivity extends AppCompatActivity {
         });
     }
 
-    private String text(int id) {
+    private String getInput(int id) {
         EditText input = findViewById(id);
         return input.getText().toString().trim();
     }

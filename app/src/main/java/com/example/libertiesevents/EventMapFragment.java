@@ -11,10 +11,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Switch;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.gms.maps.CameraUpdateFactory;
@@ -34,14 +34,14 @@ import java.util.ArrayList;
 public class EventMapFragment extends Fragment implements OnMapReadyCallback, LocationListener {
     private final ArrayList<DataSnapshot> allEvents = new ArrayList<>();
     private GoogleMap map;
-    private SwitchCompat nearMeSwitch;
+    private Switch nearMeSwitch;
     private Location myLocation;
     private LocationManager locationManager;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_event_map, container, false);
-        locationManager = (LocationManager) requireContext().getSystemService(Context.LOCATION_SERVICE);
+        locationManager = (LocationManager) getActivity().getSystemService(Context.LOCATION_SERVICE);
 
         nearMeSwitch = view.findViewById(R.id.nearMeSwitch);
         nearMeSwitch.setOnCheckedChangeListener((button, isChecked) -> {
@@ -61,7 +61,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
     public void onMapReady(@NonNull GoogleMap googleMap) {
         map = googleMap;
         map.setOnInfoWindowClickListener(marker -> {
-            Intent intent = new Intent(requireContext(), DetailsActivity.class);
+            Intent intent = new Intent(getActivity(), DetailsActivity.class);
             intent.putExtra("eventId", (String) marker.getTag());
             startActivity(intent);
         });
@@ -77,7 +77,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(getContext(), error.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -89,7 +89,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
     }
 
     private boolean hasLocationPermission() {
-        return requireContext().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        return getActivity().checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
     private void findMe() {
@@ -123,7 +123,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
         if (myLocation == null) {
             map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(53.3405, -6.2780), 11));
         } else {
-            map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(myLocation.getLatitude(), myLocation.getLongitude()), 14));
+            map.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(myLocation.getLatitude(), myLocation.getLongitude()), 13));
         }
         for (DataSnapshot child : allEvents) {
             Event event = child.getValue(Event.class);
@@ -132,7 +132,7 @@ public class EventMapFragment extends Fragment implements OnMapReadyCallback, Lo
                 Location.distanceBetween(myLocation.getLatitude(), myLocation.getLongitude(),
                         event.getLat(), event.getLng(), distance);
             }
-            if (distance[0] <= 1000) {
+            if (distance[0] <= 3000) {
                 Marker marker = map.addMarker(new MarkerOptions().position(new LatLng(event.getLat(), event.getLng())).title(event.getTitle()));
                 marker.setTag(child.getKey());
             }

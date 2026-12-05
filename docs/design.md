@@ -24,7 +24,7 @@ Only signed in users can read data. Only admins can change events and surveys, a
 
 ### 3. UI Design
 The app has seven activities and two fragments. Most screens are for all users and two are only for admins.
-LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which has List and Map buttons at the top that swap between two fragments on the same screen. EventListFragment shows the list of events with a category filter, and picking a category from the dropdown shows only that type of event. EventMapFragment shows each event as a marker on a Google Map, with a near me switch that only shows events within 1 km of the phone.
+LoginActivity and RegisterActivity are for signing in and making an account. After logging in the user goes to MainActivity, which has List and Map buttons at the top that swap between two fragments on the same screen. EventListFragment shows the list of events with a category filter, and picking a category from the dropdown shows only that type of event. EventMapFragment shows each event as a marker on a Google Map, with a near me switch that only shows events within 3 km of the phone.
 Tapping an event in the list, or the name on a map marker, opens DetailsActivity. Here the user can subscribe, add the event to their phone calendar as a reminder, or open SurveyActivity to give feedback.
 Admins see an Add event button on the main screen that opens AddEventActivity, and a Write survey button on the details screen that opens AddSurveyActivity. Figure 2 shows how all the screens connect.
 

@@ -75,17 +75,19 @@ public class DetailsActivity extends AppCompatActivity {
         calendarButton.setOnClickListener(view -> addToCalendar());
 
         Button feedbackButton = findViewById(R.id.feedbackButton);
-        feedbackButton.setOnClickListener(view -> openScreen(SurveyActivity.class));
+        feedbackButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SurveyActivity.class);
+            intent.putExtra("eventId", eventId);
+            startActivity(intent);
+        });
 
         Button writeSurveyButton = findViewById(R.id.writeSurveyButton);
-        writeSurveyButton.setOnClickListener(view -> openScreen(AddSurveyActivity.class));
+        writeSurveyButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, AddSurveyActivity.class);
+            intent.putExtra("eventId", eventId);
+            startActivity(intent);
+        });
         User.showIfAdmin(writeSurveyButton);
-    }
-
-    private void openScreen(Class<?> screen) {
-        Intent intent = new Intent(this, screen);
-        intent.putExtra("eventId", eventId);
-        startActivity(intent);
     }
 
     private void showEvent() {

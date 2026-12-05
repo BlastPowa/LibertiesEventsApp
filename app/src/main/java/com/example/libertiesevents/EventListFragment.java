@@ -33,10 +33,10 @@ public class EventListFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_event_list, container, false);
 
         ListView eventsList = view.findViewById(R.id.eventsList);
-        adapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1, rows);
+        adapter = new ArrayAdapter<>(getActivity(), android.R.layout.simple_list_item_1, rows);
         eventsList.setAdapter(adapter);
         eventsList.setOnItemClickListener((parent, row, position, id) -> {
-            Intent intent = new Intent(requireContext(), DetailsActivity.class);
+            Intent intent = new Intent(getActivity(), DetailsActivity.class);
             intent.putExtra("eventId", eventIds.get(position));
             startActivity(intent);
         });
@@ -71,7 +71,7 @@ public class EventListFragment extends Fragment {
 
                     @Override
                     public void onCancelled(@NonNull DatabaseError error) {
-                        Toast.makeText(getContext(), error.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(getActivity(), error.getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });
     }

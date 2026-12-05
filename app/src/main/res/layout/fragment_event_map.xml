@@ -4,11 +4,11 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <androidx.appcompat.widget.SwitchCompat
+    <Switch
         android:id="@+id/nearMeSwitch"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:text="Near me (within 1 km)" />
+        android:text="Near me (within 3 km)" />
 
     <fragment
         android:id="@+id/map"
